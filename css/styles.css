@@ -1,0 +1,21 @@
+body {
+  background: white;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  background: black;
+  padding: 10px;
+}
+
+.navbar a {
+  color: white;
+  margin-right: 10px;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  text-decoration: none;
+}
+
