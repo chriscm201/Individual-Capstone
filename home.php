@@ -12,7 +12,5 @@
     <a href="public.php">Public</a>
     <a href="private.php">Private</a>
   </div>
-
-  <h1>Home</h1>
 </body>
 </html>

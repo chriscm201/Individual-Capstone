@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Public</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/grid.css">
 </head>
 <body>
   <div class="navbar">

@@ -1,0 +1,9 @@
+.food_pics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.food_pics img {
+    width: 100%;
+}

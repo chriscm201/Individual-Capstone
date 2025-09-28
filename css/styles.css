@@ -15,16 +15,13 @@ body {
   text-decoration: none;
 }
 
-.navbar a:hover {
-  text-decoration: none;
-}
-
 .menu {
   width: 100%;
   border-collapse: collapse;
 }
 
-.menu th, .menu td {
+.menu th,
+.menu td {
   border: 1px solid #ddd;
   padding: 8px;
 }
@@ -32,15 +29,4 @@ body {
 .menu th {
   background-color: #f2f2f2;
   text-align: left;
-}
-
-.food_pics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-}
-
-.food_pics img {
-  width: 200px;
 }
