@@ -8,6 +8,20 @@
   <link rel="stylesheet" href="css/grid.css">
 </head>
 <body>
+  <?php
+$password = "chili6085flite";
+
+$servername = "db.luddy.indiana.edu";
+$username = "i494f25_martichc";
+$dbname = "i494f25_martichc";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+?>
+
   <div class="navbar">
     <a href="home.php">Home</a>
     <a href="public.php">Public</a>
@@ -24,30 +38,32 @@
       <th>Dish Description</th>
     </tr>
 
-    <tr>
-      <td>3 Enchiladas</td>
-      <td>$14</td>
-      <td>Entree</td>
-      <td>Flour tortillas topped with red sauce and melted cheese, with your choice of ground beef or chicken. Served with rice and beans.</td>
-    </tr>
-    <tr>
-      <td>Chimichanga</td>
-      <td>$13</td>
-      <td>Entree</td>
-      <td>Chimichanga topped with queso with guacamole, sour cream, and pico on the side. Your choice of ground beef or chicken. Served with rice and beans.</td>
-    </tr>
-    <tr>
-      <td>Chips and Queso</td>
-      <td>$7</td>
-      <td>Appetizer</td>
-      <td>Homemade tortilla chips and queso</td>
-    </tr>
-    <tr>
-      <td>Chips and Salsa</td>
-      <td>$5</td>
-      <td>Appetizer</td>
-      <td>Homemade tortilla chips and mild salsa</td>
-    </tr>
+   <?php
+$sql = "
+SELECT m.item_name, m.description, m.price, c.category_name
+FROM menu_items m
+JOIN categories c ON m.category_id = c.category_id
+ORDER BY c.category_name, m.item_name
+";
+
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($row['item_name']) . "</td>";
+        echo "<td>$" . number_format($row['price'], 2) . "</td>";
+        echo "<td>" . htmlspecialchars($row['category_name']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['description']) . "</td>";
+        echo "</tr>";
+    }
+} else {
+    echo "<tr><td colspan='4'>No menu items found.</td></tr>";
+}
+
+$conn->close();
+?>
+
   </table>
 
   <div class="food_pics">
