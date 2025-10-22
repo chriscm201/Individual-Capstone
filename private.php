@@ -1,25 +1,3 @@
-<?php
-$servername = "db.luddy.indiana.edu";
-$username = "i494f25_martichc";
-$password = "chili6085flite";
-$dbname = "i494f25_martichc";
-
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-if ($conn->connect_error) {
-  die("Connection failed: " . $conn->connect_error);
-}
-
-$attributes = [];
-$sql = "SELECT attribute_id, attribute_name FROM attributes";
-$result = $conn->query($sql);
-if ($result && $result->num_rows > 0) {
-  while ($row = $result->fetch_assoc()) {
-    $attributes[] = $row;
-  }
-}
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,24 +16,47 @@ if ($result && $result->num_rows > 0) {
   </div>
 
   <h2>Add a New Dish</h2>
-  <form action="insert_dish.php" method="POST">
-    <label for="dish_name">Dish name:</label><br>
+
+  <?php
+  $host = "db.luddy.indiana.edu";
+  $user = "i494f25_martichc";
+  $pass = "chili6085flite";
+  $dbname = "i494f25_martichc";
+
+  $conn = new mysqli($host, $user, $pass, $dbname);
+
+  if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+  }
+
+  $attributesQuery = "SELECT category_name FROM categories";
+  $result = $conn->query($attributesQuery);
+  ?>
+
+  <form action="private.php" method="post">
+    <label for="dish_name">Dish Name:</label><br>
     <input type="text" id="dish_name" name="dish_name" required><br><br>
 
-    <label for="dish_price">Dish price:</label><br>
-    <input type="number" id="dish_price" name="dish_price" step="0.01" required><br><br>
+    <label for="dish_price">Dish Price:</label><br>
+    <input type="number" step="0.01" id="dish_price" name="dish_price" required><br><br>
 
-    <label for="dish_description">Dish description:</label><br>
-    <textarea id="dish_description" name="dish_description" rows="4" cols="50" required></textarea><br><br>
+    <label for="dish_description">Dish Description:</label><br>
+    <textarea id="dish_description" name="dish_description" required></textarea><br><br>
 
-    <label>Dish attributes:</label><br>
-    <?php foreach ($attributes as $attribute): ?>
-      <input type="checkbox" name="attributes[]" value="<?php echo $attribute['attribute_id']; ?>">
-      <?php echo htmlspecialchars($attribute['attribute_name']); ?><br>
-    <?php endforeach; ?>
-
+    <label>Dish Attributes:</label><br>
+    <?php
+    if ($result->num_rows > 0) {
+      while ($row = $result->fetch_assoc()) {
+        echo '<input type="checkbox" name="attributes[]" value="' . htmlspecialchars($row["category_name"]) . '"> ' . htmlspecialchars($row["category_name"]) . '<br>';
+      }
+    } else {
+      echo "No attributes found in database.";
+    }
+    $conn->close();
+    ?>
     <br>
     <input type="submit" value="Submit">
   </form>
+
 </body>
 </html>
