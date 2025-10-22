@@ -3,21 +3,22 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-$servername = "db.luddy.indiana.edu";
-$username = "i494f25_martichc";
-$password = "chili6085flite";
-$dbname = "i494f25_martichc";
 
-$conn = new mysqli($servername, $username, $password, $dbname);
+$conn = new mysqli("db.luddy.indiana.edu", "i494f25_martichc", "chili6085flite", "i494f25_martichc");
+
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+echo "Connected successfully<br>";
+
 
 $category_sql = "SELECT category_id, category_name FROM categories";
 $category_result = $conn->query($category_sql);
+if (!$category_result) {
+    die("Query failed: " . $conn->error);
+}
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,6 +58,5 @@ $category_result = $conn->query($category_sql);
     <br>
     <input type="submit" value="Add Dish">
   </form>
-
 </body>
 </html>
