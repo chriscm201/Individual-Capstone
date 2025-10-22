@@ -16,7 +16,6 @@ $category_result = $conn->query($category_sql);
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Private</title>
   <link rel="stylesheet" href="css/styles.css">
-  <script src="js/site.js"></script>
 </head>
 <body>
   <div class="navbar">
@@ -29,16 +28,16 @@ $category_result = $conn->query($category_sql);
 
   <h1>Add New Menu Item</h1>
   <form method="post" action="private.php">
-    <label for="dish_name">Dish name:</label><br>
+    <label for="dish_name">Dish Name:</label><br>
     <input type="text" name="dish_name" id="dish_name" required><br><br>
 
-    <label for="dish_price">Dish price:</label><br>
+    <label for="dish_price">Dish Price:</label><br>
     <input type="number" step="0.01" name="dish_price" id="dish_price" required><br><br>
 
-    <label for="dish_description">Dish description:</label><br>
+    <label for="dish_description">Dish Description:</label><br>
     <textarea name="dish_description" id="dish_description" rows="4" cols="50" required></textarea><br><br>
 
-    <label>Dish attributes:</label><br>
+    <label>Dish Attributes:</label><br>
     <?php
     if ($category_result->num_rows > 0) {
         while($row = $category_result->fetch_assoc()) {
