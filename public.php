@@ -43,8 +43,8 @@ $sql = "
 SELECT m.item_id, m.item_name, m.description, m.price, 
        GROUP_CONCAT(c.category_name SEPARATOR ', ') AS categories
 FROM menu_items m
-JOIN location_menu lm ON m.item_id = lm.item_id
-JOIN categories c ON lm.category_id = c.category_id
+LEFT JOIN location_menu lm ON m.item_id = lm.item_id
+LEFT JOIN categories c ON lm.category_id = c.category_id
 GROUP BY m.item_id, m.item_name, m.description, m.price
 ORDER BY m.item_name
 ";
@@ -56,7 +56,7 @@ if ($result->num_rows > 0) {
         echo "<tr>";
         echo "<td>" . htmlspecialchars($row['item_name']) . "</td>";
         echo "<td>$" . number_format($row['price'], 2) . "</td>";
-        echo "<td>" . htmlspecialchars($row['categories']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['categories'] ?? '') . "</td>";
         echo "<td>" . htmlspecialchars($row['description']) . "</td>";
         echo "</tr>";
     }
