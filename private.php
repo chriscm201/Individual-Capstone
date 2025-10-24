@@ -2,9 +2,7 @@
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
-?>
 
-<?php
 $conn = new mysqli("db.luddy.indiana.edu", "i494f25_martichc", "chili6085flite", "i494f25_martichc");
 
 if ($conn->connect_error) {
@@ -39,14 +37,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $dish_price = $conn->real_escape_string(trim($_POST["dish_price"]));
         $dish_description = $conn->real_escape_string(trim($_POST["dish_description"]));
         $dish_attributes = array_map('intval', $_POST["dish_attributes"]);
-
         $sql = "INSERT INTO menu_items (item_name, price, description)
                 VALUES ('$dish_name', $dish_price, '$dish_description')";
+
         if ($conn->query($sql) === TRUE) {
             $item_id = $conn->insert_id;
-
             foreach ($dish_attributes as $category_id) {
-                $sql_link = "INSERT INTO location_menu (item_id, category_id) VALUES ($item_id, $category_id)";
+                $sql_link = "INSERT INTO menu_item_categories (item_id, category_id) VALUES ($item_id, $category_id)";
                 $conn->query($sql_link);
             }
 
@@ -57,7 +54,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -96,11 +92,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <label for="dish_description">Dish Description:</label><br>
     <textarea name="dish_description" id="dish_description" rows="4" cols="50" required></textarea><br><br>
 
-    <label>Dish Attributes:</label><br>
+    <label>Dish Categories:</label><br>
     <?php
     if ($category_result->num_rows > 0) {
         while($row = $category_result->fetch_assoc()) {
-            echo '<input type="checkbox" name="dish_attributes[]" value="' . $row['category_id'] . '"> ' . $row['category_name'] . '<br>';
+            echo '<input type="checkbox" name="dish_attributes[]" value="' . $row['category_id'] . '"> ' . htmlspecialchars($row['category_name']) . '<br>';
         }
     } else {
         echo "No categories found.";
