@@ -33,6 +33,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $dish_price = $conn->real_escape_string(trim($_POST["dish_price"]));
         $dish_description = $conn->real_escape_string(trim($_POST["dish_description"]));
         $dish_attributes = array_map('intval', $_POST["dish_attributes"]);
+
+        $sql = "INSERT INTO menu_items (item_name, price, description)
+                VALUES ('$dish_name', $dish_price, '$dish_description')";
+        if ($conn->query($sql) === TRUE) {
+            $item_id = $conn->insert_id;
+
+            foreach ($dish_attributes as $category_id) {
+                $sql_link = "INSERT INTO location_menu (item_id, category_id) VALUES ($item_id, $category_id)";
+                $conn->query($sql_link);
+            }
+
+            echo "<p style='color:green;'>Dish added successfully!</p>";
+        } else {
+            echo "<p style='color:red;'>Error adding dish: " . $conn->error . "</p>";
+        }
     }
 }
 ?>
@@ -56,13 +71,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   </div>
 
   <h1>Add New Menu Item</h1>
+
   <?php
-if (!empty($errors)) {
-    foreach ($errors as $error) {
-        echo "<p style='color:red;'>$error</p>";
-    }
-}
-?>
+  if (!empty($errors)) {
+      foreach ($errors as $error) {
+          echo "<p style='color:red;'>$error</p>";
+      }
+  }
+  ?>
+
   <form method="post" action="private.php">
     <label for="dish_name">Dish Name:</label><br>
     <input type="text" name="dish_name" id="dish_name" required><br><br>

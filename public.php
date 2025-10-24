@@ -8,11 +8,10 @@
   <link rel="stylesheet" href="css/grid.css">
 </head>
 <body>
-  <?php
-$password = "chili6085flite";
-
+<?php
 $servername = "db.luddy.indiana.edu";
 $username = "i494f25_martichc";
+$password = "chili6085flite";
 $dbname = "i494f25_martichc";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -22,28 +21,32 @@ if ($conn->connect_error) {
 }
 ?>
 
-  <div class="navbar">
-    <a href="home.php">Home</a>
-    <a href="public.php">Public</a>
-    <a href="private.php">Private</a>
-    <button class= "discount-button" type="button" onclick="checkDiscount()">Check Discount</button>
-    <script src="js/site.js"></script>
-  </div>
+<div class="navbar">
+  <a href="home.php">Home</a>
+  <a href="public.php">Public</a>
+  <a href="private.php">Private</a>
+  <button class="discount-button" type="button" onclick="checkDiscount()">Check Discount</button>
+  <script src="js/site.js"></script>
+</div>
 
+<h1>Menu</h1>
 <table class="menu">
     <tr>
       <th>Dish Name</th>
       <th>Dish Price</th>
-      <th>Dish Category</th>
+      <th>Dish Categories</th>
       <th>Dish Description</th>
     </tr>
 
-   <?php
+<?php
 $sql = "
-SELECT m.item_name, m.description, m.price, c.category_name
+SELECT m.item_id, m.item_name, m.description, m.price, 
+       GROUP_CONCAT(c.category_name SEPARATOR ', ') AS categories
 FROM menu_items m
-JOIN categories c ON m.category_id = c.category_id
-ORDER BY c.category_name, m.item_name
+JOIN location_menu lm ON m.item_id = lm.item_id
+JOIN categories c ON lm.category_id = c.category_id
+GROUP BY m.item_id, m.item_name, m.description, m.price
+ORDER BY m.item_name
 ";
 
 $result = $conn->query($sql);
@@ -53,7 +56,7 @@ if ($result->num_rows > 0) {
         echo "<tr>";
         echo "<td>" . htmlspecialchars($row['item_name']) . "</td>";
         echo "<td>$" . number_format($row['price'], 2) . "</td>";
-        echo "<td>" . htmlspecialchars($row['category_name']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['categories']) . "</td>";
         echo "<td>" . htmlspecialchars($row['description']) . "</td>";
         echo "</tr>";
     }
@@ -63,15 +66,13 @@ if ($result->num_rows > 0) {
 
 $conn->close();
 ?>
+</table>
 
-  </table>
-
-  <div class="food_pics">
-    <img src="img/Enchiladas.jpg" alt="Enchiladas">
-    <img src="img/Chimichanga.jpg" alt="Chimichanga">
-    <img src="img/Chips and Queso.jpg" alt="Chips and Queso">
-    <img src="img/Chips and Salsa.jpg" alt="Chips and Salsa">
-  </div>
+<div class="food_pics">
+  <img src="img/Enchiladas.jpg" alt="Enchiladas">
+  <img src="img/Chimichanga.jpg" alt="Chimichanga">
+  <img src="img/Chips and Queso.jpg" alt="Chips and Queso">
+  <img src="img/Chips and Salsa.jpg" alt="Chips and Salsa">
+</div>
 </body>
 </html>
-
