@@ -19,6 +19,18 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+
+$sql = "
+SELECT m.item_id, m.item_name, m.description, m.price, 
+       GROUP_CONCAT(c.category_name SEPARATOR ', ') AS categories
+FROM menu_items m
+LEFT JOIN menu_item_categories mic ON m.item_id = mic.item_id
+LEFT JOIN categories c ON mic.category_id = c.category_id
+GROUP BY m.item_id, m.item_name, m.description, m.price
+ORDER BY m.item_name
+";
+
+$result = $conn->query($sql);
 ?>
 
 <div class="navbar">
@@ -34,26 +46,17 @@ if ($conn->connect_error) {
     <tr>
       <th>Dish Name</th>
       <th>Dish Price</th>
-      <th>Dish Category</th>
+      <th>Dish Categories</th>
       <th>Dish Description</th>
     </tr>
 
 <?php
-$sql = "
-SELECT m.item_id, m.item_name, m.description, m.price, c.category_name
-FROM menu_items m
-JOIN categories c ON m.category_id = c.category_id
-ORDER BY m.item_name
-";
-
-$result = $conn->query($sql);
-
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
         echo "<tr>";
         echo "<td>" . htmlspecialchars($row['item_name']) . "</td>";
         echo "<td>$" . number_format($row['price'], 2) . "</td>";
-        echo "<td>" . htmlspecialchars($row['category_name']) . "</td>";
+        echo "<td>" . htmlspecialchars($row['categories']) . "</td>";
         echo "<td>" . htmlspecialchars($row['description']) . "</td>";
         echo "</tr>";
     }
