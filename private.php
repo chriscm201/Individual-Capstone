@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (empty($_POST["dish_attributes"])) {
-        $errors[] = "Please select at least one category.";
+        $errors[] = "Please select at least one attribute.";
     }
 }
 ?>
