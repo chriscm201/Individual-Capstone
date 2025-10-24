@@ -29,7 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (empty($_POST["dish_attributes"])) {
-        $errors[] = "Please select at least one attribute.";
+        $errors[] = "Please select at least one category.";
     }
 
     if (empty($errors)) {
@@ -37,11 +37,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $dish_price = $conn->real_escape_string(trim($_POST["dish_price"]));
         $dish_description = $conn->real_escape_string(trim($_POST["dish_description"]));
         $dish_attributes = array_map('intval', $_POST["dish_attributes"]);
+
         $sql = "INSERT INTO menu_items (item_name, price, description)
                 VALUES ('$dish_name', $dish_price, '$dish_description')";
-
         if ($conn->query($sql) === TRUE) {
             $item_id = $conn->insert_id;
+
             foreach ($dish_attributes as $category_id) {
                 $sql_link = "INSERT INTO menu_item_categories (item_id, category_id) VALUES ($item_id, $category_id)";
                 $conn->query($sql_link);
