@@ -1,6 +1,5 @@
 <?php
 $conn = new mysqli("db.luddy.indiana.edu", "i494f25_martichc", "chili6085flite", "i494f25_martichc");
-
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
@@ -9,28 +8,55 @@ $category_sql = "SELECT category_id, category_name FROM categories";
 $category_result = $conn->query($category_sql);
 
 $errors = [];
+$success = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // Validation
     if (empty($_POST["dish_name"])) {
-        $errors[] = "Dish name is required.";
+        $errors[] = "The dish name is required.";
     }
-
     if (empty($_POST["dish_price"]) || !is_numeric($_POST["dish_price"])) {
-        $errors[] = "Dish price must be a valid number.";
+        $errors[] = "The dish price must be a valid number.";
     }
-
     if (empty($_POST["dish_description"])) {
-        $errors[] = "Dish description is required.";
+        $errors[] = "The dish description is required.";
     }
-
     if (empty($_POST["dish_attributes"])) {
         $errors[] = "Please select at least one category.";
     }
+
+    if (empty($errors)) {
+        $dish_name = trim($_POST["dish_name"]);
+        $dish_name = $conn->real_escape_string($dish_name);
+
+        $dish_price = trim($_POST["dish_price"]);
+        $dish_price = $conn->real_escape_string($dish_price);
+
+        $dish_description = trim($_POST["dish_description"]);
+        $dish_description = $conn->real_escape_string($dish_description);
+
+        $attributes = $_POST["dish_attributes"];
+
+        $insert_sql = "INSERT INTO menu_items (item_name, price, description) 
+                       VALUES ('$dish_name', '$dish_price', '$dish_description')";
+
+        if ($conn->query($insert_sql) === TRUE) {
+            $new_item_id = $conn->insert_id;
+
+            foreach ($attributes as $cat_id) {
+                $cat_id = intval($cat_id);
+                $insert_attr_sql = "INSERT INTO location_menu (item_id, category_id) 
+                                    VALUES ($new_item_id, $cat_id)";
+                $conn->query($insert_attr_sql);
+            }
+
+            $success = "Dish added successfully! ✔";
+        } else {
+            $errors[] = "Database error: " . $conn->error;
+        }
+    }
 }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -41,44 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div class="navbar">
+
+<div class="navbar">
     <a href="home.php">Home</a>
-    <a href="public.php">Public</a>
-    <a href="private.php">Private</a>
-    <button class="discount-button" type="button" onclick="checkDiscount()">Check Discount</button>
-    <script src="js/site.js"></script>
-  </div>
-
-  <h1>Add New Menu Item</h1>
-  <?php
-if (!empty($errors)) {
-    foreach ($errors as $error) {
-        echo "<p style='color:red;'>$error</p>";
-    }
-}
-?>
-  <form method="post" action="private.php">
-    <label for="dish_name">Dish Name:</label><br>
-    <input type="text" name="dish_name" id="dish_name" required><br><br>
-
-    <label for="dish_price">Dish Price:</label><br>
-    <input type="number" step="0.01" name="dish_price" id="dish_price" required><br><br>
-
-    <label for="dish_description">Dish Description:</label><br>
-    <textarea name="dish_description" id="dish_description" rows="4" cols="50" required></textarea><br><br>
-
-    <label>Dish Attributes:</label><br>
-    <?php
-    if ($category_result->num_rows > 0) {
-        while($row = $category_result->fetch_assoc()) {
-            echo '<input type="checkbox" name="dish_attributes[]" value="' . $row['category_id'] . '"> ' . $row['category_name'] . '<br>';
-        }
-    } else {
-        echo "No categories found.";
-    }
-    ?>
-    <br>
-    <input type="submit" value="Add Dish">
-  </form>
-</body>
-</html>
+    <a
