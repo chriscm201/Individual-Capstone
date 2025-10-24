@@ -7,7 +7,30 @@ if ($conn->connect_error) {
 
 $category_sql = "SELECT category_id, category_name FROM categories";
 $category_result = $conn->query($category_sql);
+
+$errors = [];
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    // Validation
+    if (empty($_POST["dish_name"])) {
+        $errors[] = "Dish name is required.";
+    }
+
+    if (empty($_POST["dish_price"]) || !is_numeric($_POST["dish_price"])) {
+        $errors[] = "Dish price must be a valid number.";
+    }
+
+    if (empty($_POST["dish_description"])) {
+        $errors[] = "Dish description is required.";
+    }
+
+    if (empty($_POST["dish_attributes"])) {
+        $errors[] = "Please select at least one category.";
+    }
+}
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -27,6 +50,13 @@ $category_result = $conn->query($category_sql);
   </div>
 
   <h1>Add New Menu Item</h1>
+  <?php
+if (!empty($errors)) {
+    foreach ($errors as $error) {
+        echo "<p style='color:red;'>$error</p>";
+    }
+}
+?>
   <form method="post" action="private.php">
     <label for="dish_name">Dish Name:</label><br>
     <input type="text" name="dish_name" id="dish_name" required><br><br>
