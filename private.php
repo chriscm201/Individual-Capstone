@@ -13,19 +13,26 @@ $errors = [];
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (empty($_POST["dish_name"])) {
-        $errors[] = "Dish name is required.";
+        $errors[] = "The dish name is required.";
     }
 
     if (empty($_POST["dish_price"]) || !is_numeric($_POST["dish_price"])) {
-        $errors[] = "Dish price must be a valid number.";
+        $errors[] = "The dish price must be a valid number.";
     }
 
     if (empty($_POST["dish_description"])) {
-        $errors[] = "Dish description is required.";
+        $errors[] = "The dish description is required.";
     }
 
     if (empty($_POST["dish_attributes"])) {
         $errors[] = "Please select at least one attribute.";
+    }
+
+    if (empty($errors)) {
+        $dish_name = $conn->real_escape_string(trim($_POST["dish_name"]));
+        $dish_price = $conn->real_escape_string(trim($_POST["dish_price"]));
+        $dish_description = $conn->real_escape_string(trim($_POST["dish_description"]));
+        $dish_attributes = array_map('intval', $_POST["dish_attributes"]);
     }
 }
 ?>
