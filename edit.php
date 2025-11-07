@@ -37,6 +37,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['update'])) {
     $new_description = trim($_POST['description']);
 
     if ($new_name && $new_price && $new_description) {
+    if ($new_price < 0) {
+        echo "<p style='color:red;'>Price cannot be negative.</p>";
+    } else {
         $update = $conn->prepare("UPDATE menu_items SET item_name=?, price=?, description=? WHERE item_id=?");
         $update->bind_param("sdsi", $new_name, $new_price, $new_description, $id);
         if ($update->execute()) {
@@ -45,9 +48,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['update'])) {
             echo "<p style='color:red;'>Error updating item: " . $conn->error . "</p>";
         }
         $update->close();
-    } else {
-        echo "<p style='color:red;'>All fields are required.</p>";
     }
+} else {
+    echo "<p style='color:red;'>All fields are required.</p>";
+}
+
 }
 
 $stmt = $conn->prepare("SELECT item_name, price, description FROM menu_items WHERE item_id = ?");
