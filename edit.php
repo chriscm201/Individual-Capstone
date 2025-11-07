@@ -1,3 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Edit</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/grid.css">
+</head>
+
+
+<body>
+<div class="navbar">
+  <a href="home.php">Home</a>
+  <a href="public.php">Public</a>
+  <a href="private.php">Private</a>
+  <button class="discount-button" type="button" onclick="checkDiscount()">Check Discount</button>
+  <script src="js/site.js"></script>
+</div>
+
 <?php
 $servername = "db.luddy.indiana.edu";
 $username = "i494f25_martichc";
@@ -37,21 +57,7 @@ $result = $stmt->get_result();
 $item = $result->fetch_assoc();
 ?>
 
-<div class="navbar">
-  <a href="home.php">Home</a>
-  <a href="public.php">Public</a>
-  <a href="private.php">Private</a>
-  <button class="discount-button" type="button" onclick="checkDiscount()">Check Discount</button>
-  <script src="js/site.js"></script>
-</div>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Edit Menu Item</title>
-</head>
-<body>
   <h1>Edit Menu Item</h1>
 
   <?php if ($item): ?>
