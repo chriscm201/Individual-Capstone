@@ -59,7 +59,7 @@ if ($result->num_rows > 0) {
         echo "<td>$" . number_format($row['price'], 2) . "</td>";
         echo "<td>" . htmlspecialchars($row['categories']) . "</td>";
         echo "<td>" . htmlspecialchars($row['description']) . "</td>";
-        echo "<td>". "<a href='edit.php?id=" . urlencode($row['id']) . "' class='btn btn-primary btn-sm'>Edit</a>" . "</td>";
+        echo "<td>". "<a href='edit.php?id=" . urlencode($row['item_id']) . "' class='btn btn-primary btn-sm'>Edit</a>" . "</td>";
         echo "</tr>";
     }
 } else {
