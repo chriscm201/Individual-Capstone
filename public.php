@@ -59,11 +59,14 @@ if ($result->num_rows > 0) {
         echo "<td>$" . number_format($row['price'], 2) . "</td>";
         echo "<td>" . htmlspecialchars($row['categories']) . "</td>";
         echo "<td>" . htmlspecialchars($row['description']) . "</td>";
-        echo "<td>". "<a href='edit.php?id=" . urlencode($row['item_id']) . "' class='btn btn-primary btn-sm'>Edit</a>" . "</td>";
+        echo "<td>
+                <a href='edit.php?id=" . urlencode($row['item_id']) . "' class='btn btn-primary btn-sm'>Edit</a>
+                <a href='delete.php?id=" . urlencode($row['item_id']) . "' class='btn btn-danger btn-sm' style='margin-left:8px;'>Delete</a>
+              </td>";
         echo "</tr>";
     }
 } else {
-    echo "<tr><td colspan='4'>No menu items found.</td></tr>";
+    echo "<tr><td colspan='5'>No menu items found.</td></tr>";
 }
 
 $conn->close();
