@@ -8,7 +8,7 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!isset($_POST['item_id']) || !is_numeric($_POST['item_id'])) {
         die("Invalid item ID.");
@@ -16,13 +16,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $item_id = intval($_POST['item_id']);
 
-    $conn->query("DELETE FROM menu_item_categories WHERE item_id = $item_id");
+    $sql1 = "DELETE FROM location_menu WHERE item_id = $item_id";
+    $conn->query($sql1);
 
-    if ($conn->query("DELETE FROM menu_items WHERE item_id = $item_id") === TRUE) {
+    $sql2 = "DELETE FROM menu_item_categories WHERE item_id = $item_id";
+    $conn->query($sql2);
+
+    $sql3 = "DELETE FROM menu_items WHERE item_id = $item_id";
+    if ($conn->query($sql3) === TRUE) {
         header("Location: public.php?deleted=1");
         exit();
     } else {
-        echo "Error deleting item: " . $conn->error;
+        echo "Error deleting menu item: " . $conn->error;
     }
 }
+
+$conn->close();
 ?>
